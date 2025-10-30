@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechVerse | The Future of Technology</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: #fff;
+      min-height: 100vh;
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 5%;
+      background: rgba(0, 0, 0, 0.8);
+      backdrop-filter: blur(10px);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .logo {
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: #00d4ff;
+      cursor: pointer;
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: #fff;
+      text-decoration: none;
+      font-size: 1rem;
+      transition: all 0.3s;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+      color: #00d4ff;
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    .page-content {
+      display: none;
+    }
+
+    .page-content.active {
+      display: block;
+    }
+
+    /* Hero Section */
+    .hero {
+      text-align: center;
+      padding: 6rem 2rem;
+      background: linear-gradient(135deg, rgba(0,0,0,0.3), rgba(0,0,0,0.5));
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 20px #00d4ff, 0 0 30px #00d4ff;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px #00d4ff, 0 0 20px #00d4ff; }
+      to { text-shadow: 0 0 20px #00d4ff, 0 0 40px #00d4ff; }
+    }
+
+    .hero p {
+      font-size: 1.3rem;
+      margin-bottom: 2rem;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .explore-btn {
+      display: inline-block;
+      padding: 1rem 2.5rem;
+      background: #00d4ff;
+      color: #000;
+      text-decoration: none;
+      border-radius: 50px;
+      font-weight: bold;
+      transition: all 0.3s;
+      font-size: 1.1rem;
+    }
+
+    .explore-btn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 0 30px #00d4ff;
+    }
+
+    /* Domain Cards */
+    .domains {
+      padding: 4rem 5%;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      margin-bottom: 3rem;
+      text-shadow: 2px 2px 10px rgba(0,0,0,0.5);
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 20px;
+      padding: 2.5rem;
+      transition: all 0.3s;
+      cursor: pointer;
+      border: 2px solid transparent;
+    }
+
+    .card:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 15px 40px rgba(0, 212, 255, 0.6);
+      border-color: #00d4ff;
+    }
+
+    .card-icon {
+      font-size: 4rem;
+      margin-bottom: 1rem;
+    }
+
+    .card h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1rem;
+      color: #00d4ff;
+    }
+
+    .card p {
+      font-size: 1rem;
+      line-height: 1.6;
+      opacity: 0.9;
+    }
+
+    /* Individual Page Styles */
+    .page-header {
+      text-align: center;
+      padding: 4rem 2rem 2rem;
+      background: linear-gradient(135deg, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+    }
+
+    .page-header h1 {
+      font-size: 3rem;
+      margin-bottom: 1rem;
+      text-shadow: 0 0 20px #00d4ff;
+    }
+
+    .page-header .subtitle {
+      font-size: 1.2rem;
+      opacity: 0.9;
+    }
+
+    .content-section {
+      padding: 3rem 5%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .content-box {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 15px;
+      padding: 2rem;
+      margin-bottom: 2rem;
+      border-left: 4px solid #00d4ff;
+    }
+
+    .content-box h2 {
+      font-size: 2rem;
+      margin-bottom: 1rem;
+      color: #00d4ff;
+    }
+
+    .content-box h3 {
+      font-size: 1.5rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.5rem;
+      color: #64dfff;
+    }
+
+    .content-box p, .content-box ul {
+      font-size: 1.1rem;
+      line-height: 1.8;
+      margin-bottom: 1rem;
+    }
+
+    .content-box ul {
+      padding-left: 2rem;
+    }
+
+    .content-box li {
+      margin-bottom: 0.5rem;
+    }
+
+    /* Table Styles */
+    .robot-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 2rem 0;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .robot-table th,
+    .robot-table td {
+      padding: 1rem;
+      text-align: left;
+      border-bottom: 1px solid rgba(0, 212, 255, 0.3);
+    }
+
+    .robot-table th {
+      background: rgba(0, 212, 255, 0.2);
+      color: #00d4ff;
+      font-weight: bold;
+    }
+
+    .robot-table tr:hover {
+      background: rgba(0, 212, 255, 0.1);
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 2rem;
+      background: rgba(0, 0, 0, 0.8);
+      margin-top: 4rem;
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .nav-links {
+        gap: 0.5rem;
+        font-size: 0.85rem;
+      }
+      
+      .hero h1 {
+        font-size: 2rem;
+      }
+
+      .page-header h1 {
+        font-size: 2rem;
+      }
+
+      .cards {
+        grid-template-columns: 1fr;
+      }
+
+      .robot-table {
+        font-size: 0.9rem;
+      }
+
+      .robot-table th,
+      .robot-table td {
+        padding: 0.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="logo" onclick="showPage('home')">⚡ TechVerse</div>
+    <ul class="nav-links">
+      <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+      <li><a href="#" class="nav-link" data-page="aiml">AI & ML</a></li>
+      <li><a href="#" class="nav-link" data-page="robotics">Robotics</a></li>
+      <li><a href="#" class="nav-link" data-page="quantum">Quantum Computing</a></li>
+      <li><a href="#" class="nav-link" data-page="space">Space Tech</a></li>
+      <li><a href="#" class="nav-link" data-page="green">Green Innovations</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME PAGE -->
+  <div id="home" class="page-content active">
+    <section class="hero">
+      <h1>TechVerse: The Future of Technology</h1>
+      <p>
+        Explore emerging technologies shaping tomorrow — from Artificial Intelligence
+        and Quantum Computing to Space Exploration and Sustainable Innovations.
+      </p>
+      <a href="#domains" class="explore-btn">Explore the Future</a>
+    </section>
+
+    <section id="domains" class="domains">
+      <h2 class="section-title">Explore Our Tech Domains</h2>
+      <div class="cards">
+        <div class="card" onclick="showPage('aiml')">
+          <div class="card-icon">🤖</div>
+          <h3>AI & Machine Learning</h3>
+          <p>Discover how artificial intelligence and machine learning are revolutionizing industries and creating intelligent systems.</p>
+        </div>
+
+        <div class="card" onclick="showPage('robotics')">
+          <div class="card-icon">🔧</div>
+          <h3>Robotics</h3>
+          <p>Explore the world of robotics, from industrial automation to humanoid robots transforming our daily lives.</p>
+        </div>
+
+        <div class="card" onclick="showPage('quantum')">
+          <div class="card-icon">⚛️</div>
+          <h3>Quantum Computing</h3>
+          <p>Dive into quantum computing and discover how it's solving problems impossible for classical computers.</p>
+        </div>
+
+        <div class="card" onclick="showPage('space')">
+          <div class="card-icon">🚀</div>
+          <h3>Space Technology</h3>
+          <p>Journey through space exploration technologies enabling humanity's next giant leap into the cosmos.</p>
+        </div>
+
+        <div class="card" onclick="showPage('green')">
+          <div class="card-icon">🌿</div>
+          <h3>Green Innovations</h3>
+          <p>Discover sustainable technologies and green innovations creating a cleaner, greener future for our planet.</p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- AI & ML PAGE -->
+  <div id="aiml" class="page-content">
+    <div class="page-header">
+      <h1>🤖 Artificial Intelligence & Machine Learning</h1>
+      <p class="subtitle">Transforming the world through intelligent systems</p>
+    </div>
+    <div class="content-section">
+      <div class="content-box">
+        <h2>What is AI & Machine Learning?</h2>
+        <p>Artificial Intelligence (AI) is the simulation of human intelligence in machines that are programmed to think and learn. Machine Learning (ML) is a subset of AI that enables systems to learn and improve from experience without being explicitly programmed.</p>
+      </div>
+
+      <div class="content-box">
+        <h2>Key Applications</h2>
+        <h3>🎯 Natural Language Processing</h3>
+        <p>AI systems that understand and generate human language, powering chatbots, translation services, and voice assistants like Siri and Alexa.</p>
+        
+        <h3>👁️ Computer Vision</h3>
+        <p>Enabling machines to interpret visual information from the world, used in facial recognition, autonomous vehicles, and medical imaging.</p>
+        
+        <h3>🔮 Predictive Analytics</h3>
+        <p>Analyzing data patterns to predict future trends, used in finance, healthcare diagnostics, and weather forecasting.</p>
+        
+        <h3>🎮 Reinforcement Learning</h3>
+        <p>AI agents learning through trial and error, powering game-playing systems, robotics, and autonomous decision-making.</p>
+      </div>
+
+      <div class="content-box">
+        <h2>Current Trends</h2>
+        <ul>
+          <li><strong>Generative AI:</strong> Creating content like images, text, and music (ChatGPT, DALL-E, Midjourney)</li>
+          <li><strong>Edge AI:</strong> Running AI models on local devices for faster, privacy-focused processing</li>
+          <li><strong>Explainable AI:</strong> Making AI decision-making transparent and understandable</li>
+          <li><strong>AI Ethics:</strong> Developing responsible AI systems that are fair, accountable, and unbiased</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h2>The Future</h2>
+        <p>AI and ML are rapidly advancing toward Artificial General Intelligence (AGI), where machines could match human-level intelligence across all domains. This technology promises breakthroughs in healthcare, climate change solutions, scientific research, and personalized education.</p>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- QUANTUM COMPUTING PAGE -->
+  <div id="quantum" class="page-content">
+    <div class="page-header">
+      <h1>⚛️ Quantum Computing</h1>
+      <p class="subtitle">Harnessing quantum mechanics to solve impossible problems</p>
+    </div>
+    <div class="content-section">
+      <div class="content-box">
+        <h2>What is Quantum Computing?</h2>
+        <p>Quantum computing leverages quantum mechanics principles like superposition and entanglement to process information in fundamentally different ways than classical computers. Instead of bits (0 or 1), quantum computers use qubits that can exist in multiple states simultaneously.</p>
+      </div>
+
+      <div class="content-box">
+        <h2>Key Concepts</h2>
+        <h3>🌀 Superposition</h3>
+        <p>Qubits can be in multiple states at once, allowing quantum computers to explore many solutions simultaneously.</p>
+        
+        <h3>🔗 Entanglement</h3>
+        <p>Qubits can be correlated such that the state of one instantly affects others, regardless of distance, enabling powerful parallel processing.</p>
+        
+        <h3>⚡ Quantum Gates</h3>
+        <p>Operations that manipulate qubits, forming the building blocks of quantum algorithms.</p>
+        
+        <h3>🎯 Quantum Advantage</h3>
+        <p>When quantum computers solve problems faster than the best classical supercomputers.</p>
+      </div>
+
+      <div class="content-box">
+        <h2>Applications</h2>
+        <ul>
+          <li><strong>Cryptography:</strong> Breaking current encryption and creating quantum-secure communications</li>
+          <li><strong>Drug Discovery:</strong> Simulating molecular interactions for faster pharmaceutical development</li>
+          <li><strong>Optimization:</strong> Solving complex logistics, financial modeling, and supply chain problems</li>
+          <li><strong>AI & Machine Learning:</strong> Accelerating training of complex AI models</li>
+          <li><strong>Climate Modeling:</strong> More accurate weather predictions and climate change analysis</li>
+          <li><strong>Materials Science:</strong> Discovering new materials with specific properties</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h2>Current State & Future</h2>
+        <p>Companies like IBM, Google, Microsoft, and startups like IonQ and Rigetti are building quantum computers. Google claimed "quantum supremacy" in 2019. While we're still in the NISQ (Noisy Intermediate-Scale Quantum) era with error-prone systems, research is progressing toward fault-tolerant quantum computers that could revolutionize computing in the next decade.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SPACE TECH PAGE -->
+  <div id="space" class="page-content">
+    <div class="page-header">
+      <h1>🚀 Space Technology</h1>
+      <p class="subtitle">Expanding humanity's reach beyond Earth</p>
+    </div>
+    <div class="content-section">
+      <div class="content-box">
+        <h2>The New Space Era</h2>
+        <p>Space technology has entered a new era with private companies like SpaceX, Blue Origin, and Rocket Lab joining traditional space agencies. This commercialization is making space more accessible and driving innovation at unprecedented rates.</p>
+      </div>
+
+      <div class="content-box">
+        <h2>Key Technologies</h2>
+        <h3>🚀 Reusable Rockets</h3>
+        <p>SpaceX's Falcon 9 and Starship dramatically reduce launch costs by landing and reusing rocket boosters, making space access more economical.</p>
+        
+        <h3>🛰️ Satellite Constellations</h3>
+        <p>Networks like Starlink providing global internet coverage through thousands of small satellites in low Earth orbit.</p>
+        
+        <h3>🌙 Lunar & Mars Missions</h3>
+        <p>NASA's Artemis program returning humans to the Moon, and plans for Mars missions developing life support, habitats, and in-situ resource utilization.</p>
+        
+        <h3>🔭 Space Telescopes</h3>
+        <p>James Webb Space Telescope and upcoming missions revealing the universe's earliest galaxies and searching for exoplanets with potential life.</p>
+      </div>
+
+      <div class="content-box">
+        <h2>Applications on Earth</h2>
+        <ul>
+          <li><strong>GPS & Navigation:</strong> Satellite systems powering global positioning</li>
+          <li><strong>Earth Observation:</strong> Monitoring climate, agriculture, and natural disasters</li>
+          <li><strong>Communications:</strong> Global satellite internet and telecommunications</li>
+          <li><strong>Weather Forecasting:</strong> Accurate predictions using satellite data</li>
+          <li><strong>Scientific Research:</strong> Understanding our planet and the universe</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h2>Future Frontiers</h2>
+        <p>The future includes space tourism becoming commonplace, permanent lunar bases, human missions to Mars, asteroid mining for rare resources, space-based solar power, and potentially interstellar exploration with breakthrough propulsion technologies.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- GREEN INNOVATIONS PAGE -->
+  <div id="green" class="page-content">
+    <div class="page-header">
+      <h1>🌿 Green Innovations</h1>
+      <p class="subtitle">Sustainable technologies for a healthier planet</p>
+    </div>
+    <div class="content-section">
+      <div class="content-box">
+        <h2>Why Green Technology Matters</h2>
+        <p>With climate change accelerating, green innovations are critical for reducing carbon emissions, preserving natural resources, and creating a sustainable future. These technologies balance human needs with environmental protection.</p>
+      </div>
+
+      <div class="content-box">
+        <h2>Key Green Technologies</h2>
+        <h3>☀️ Renewable Energy</h3>
+        <p>Solar panels, wind turbines, hydroelectric power, and emerging technologies like fusion energy providing clean alternatives to fossil fuels. Battery storage systems are making renewable energy reliable 24/7.</p>
+        
+        <h3>🔋 Energy Storage</h3>
+        <p>Advanced lithium-ion batteries, solid-state batteries, and grid-scale storage solutions enabling the transition to renewable energy sources.</p>
+        
+        <h3>⚡ Electric Vehicles</h3>
+        <p>EVs from Tesla, Rivian, and traditional automakers eliminating tailpipe emissions. Improving battery technology is extending range and reducing costs.</p>
+        
+        <h3>🏗️ Green Building</h3>
+        <p>Energy-efficient designs, smart home systems, sustainable materials, and carbon-neutral construction methods reducing building emissions.</p>
+      </div>
+
+      <div class="content-box">
+        <h2>Emerging Innovations</h2>
+        <ul>
+          <li><strong>Carbon Capture:</strong> Technologies removing CO2 from atmosphere and storing it underground</li>
+          <li><strong>Green Hydrogen:</strong> Clean fuel produced using renewable energy for industry and transportation</li>
+          <li><strong>Vertical Farming:</strong> Indoor agriculture using 95% less water and no pesticides</li>
+          <li><strong>Biodegradable Materials:</strong> Plastics and packaging that decompose naturally</li>
+          <li><strong>Circular Economy:</strong> Designing products for reuse, repair, and recycling</li>
+          <li><strong>Smart Grids:</strong> AI-optimized energy distribution reducing waste</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h2>Impact & Future</h2>
+        <p>Green innovations are creating jobs, improving air quality, and making renewable energy cheaper than fossil fuels. The next decade will see breakthroughs in fusion energy, carbon-negative technologies, and nature-based solutions combining technology with ecosystem restoration. Every innovation brings us closer to a sustainable, thriving planet.</p>
+      </div>
+    </div>
+  </div>
+<!-- ROBOTICS PAGE -->
+  <div id="robotics" class="page-content">
+    <div class="page-header">
+      <h1>🔧 Robotics</h1>
+      <p class="subtitle">Machines that move, think, and interact with the world</p>
+    </div>
+    <div class="content-section">
+      <div class="content-box">
+<style>
+  body {
+    background-color: #1A1A2E; 
+    background-image: url("backgrondsecond.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: 'Poppins', sans-serif;
+}
+
+* {
+    color: #EBEBEB; 
+}
+
+.title {
+    text-align: center;
+    color: #ffffff;
+}
+
+/*  NAVIGATION BARS */
+
+.first {
+    display: flex;
+    justify-content: space-evenly;
+    background-image: url("navbar.png");
+    background-repeat: no-repeat;
+    background-size: cover;
+    color: #ffffff; 
+    height: 25px;
+    padding-top: 5px;
+    margin-top: -21px;
+    border-radius: 30%;
+}
+
+.second {
+    position: sticky;
+    top: 0px;
+    z-index: 1000;
+}
+
+.second1 {
+    display: flex; /* changed from block → flex for proper alignment */
+    justify-content: space-evenly;
+    background-color: #1f1f1f; 
+    background-repeat: no-repeat;
+    background-size: cover;
+    font-size: large;
+    border-bottom: 2px solid #FF6B6B;
+}
+
+ul.second1 {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+}
+
+ul.second1 li {
+    display: inline-block;
+}
+
+ul.second1 li a {
+    display: block; 
+    background-color: transparent; 
+    text-decoration: none;
+    padding: 10px 15px; 
+    color: #00BCD4; 
+    transition: color 0.3s;
+}
+
+ul.second1 li a:hover {
+    color: #ffffff;
+    background-color: rgba(0, 188, 212, 0.2); 
+}
+
+#first1 {
+    text-align: center;
+    margin: 0; 
+    padding: 10px 0;
+    margin-top: 0px;
+    background-image: url("nav2.png");
+    background-size: cover;
+    color: #ffffff;
+}
+
+.overview-box, .history-box, .components-box, 
+.types-box, .applications-box, .trends-box, .future-box {
+    background-color: rgba(0, 0, 0, 0.4); 
+    border: 2px solid #00BCD4; 
+    border-radius: 10px;
+    padding: 20px;
+    margin: 40px auto;
+    max-width: 900px;
+    font-size: large;
+    box-shadow: 0 0 20px rgba(0, 188, 212, 0.5); 
+    color: #EBEBEB; 
+}
+
+/* OVERVIEW SECTION */
+#overview {
+    color: #FF6B6B;
+    text-shadow: none; 
+    text-align: center;
+}
+
+.overview-box h3 {
+    text-align: left;
+    color: #00BCD4;
+    text-shadow: none;
+}
+
+.overview-box h2 {
+    color: #FF6B6B;
+    text-align: left;
+}
+
+.overview-box p {
+    color: #EBEBEB;
+    line-height: 1.6;
+    text-align: justify;
+}
+
+/* HISTORY SECTION */
+#history {
+    text-align: center;
+    color: #FF6B6B;
+}
+
+/* COMPONENTS TABLE */
+.components-box {
+    background-color: rgba(0, 0, 0, 0.5); 
+    backdrop-filter: blur(10px);
+}
+
+.components-box h2 {
+    color: #FF6B6B;
+    text-align: center;
+}
+
+.robot-components-table thead tr {
+    background-color: rgba(0, 188, 212, 0.2);
+}
+
+.robot-components-table th {
+    color: #00BCD4;
+}
+
+.component-diagram {
+    max-width: 100%; 
+    height: auto; 
+    display: block; 
+    margin: 20px auto 0 auto; 
+    border: 1px solid rgba(0, 188, 212, 0.4); 
+    border-radius: 5px;
+}
+
+/* TYPES, APPLICATIONS, TRENDS */
+#types, #applications, #trends {
+    color: #FF6B6B;
+    text-align: center;
+}
+
+/* FUTURE SECTION */
+#future {
+    text-align: center;
+    color: #FF6B6B;
+}
+
+.future-box {
+    background-color: rgba(0, 0, 0, 0.8); /* fixed syntax error */
+}
+
+#combination {
+    color: #00BCD4;
+}
+
+/* FOOTER STYLES */
+.main-footer {
+    width: 100%;
+    background-color: #1f1f1f; 
+    padding: 25px 0;
+    margin-top: 50px; 
+    border-top: 2px solid #FF6B6B;
+}
+
+.footer-content {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.main-footer p {
+    color: #EBEBEB; 
+    font-size: 0.9em;
+    margin-bottom: 15px;
+}
+
+.footer-links a {
+    color: #00BCD4; 
+    text-decoration: none;
+    margin: 0 15px;
+    font-size: 0.9em;
+    transition: color 0.3s;
+}
+
+.footer-links a:hover {
+    color: #ffffff; 
+    text-decoration: underline;
+}
+
+</style>
+<body>
+  <div class="img1">
+ 
+  <h1 img url="robot.png" height="10px" class="title">TECHVERSE | Robotics</h1>
+  </div>
+   
+    <section class="history-box">
+      <h2 id="history">A Concise History of AI and Robotics</h2>
+      <p>From ancient automata to da Vinci's mechanical knight, robotics has evolved into a key part of modern technology. The first industrial robot, Unimate, was installed in 1961.</p>
+      <P>The journey of intelligent machines spans centuries, but the modern fields of AI and Robotics took shape in the mid-20th century.</P>
+      <h3 id="combination">Robotics: From Myth to Machine</h3>
+      <P>Ancient Roots: The idea of automata (self-operating machines) dates back to ancient Greece (e.g., Archimedes' mechanisms) and other cultures, with mechanical devices designed for display or utility.</P>
+      <P>1921: The Word is Coined: The term "Robot" was introduced by Czech playwright Karel Čapek in his play R.U.R. (Rossum's Universal Robots), derived from the Czech word robota (meaning "drudgery" or "forced labor").</P>
+      <P>1954/1961: The Industrial Era: George Devol invented the Unimate, the first digitally operated and programmable robot. It was installed on a General Motors assembly line in 1961, marking the birth of the modern industrial robotics industry.</P>
+      <h3 id="combination">Artificial Intelligence (AI): The Thinking Machine</h3>
+      <P>1950: The Turing Test: Mathematician Alan Turing published Computing Machinery and Intelligence, proposing the Turing Test (or "Imitation Game") as a measure of a machine's ability to exhibit intelligent behavior.
+1956: The Birth of the Field: The Dartmouth Summer Research Project is widely considered the official beginning of AI as a field of study. John McCarthy coined the term "Artificial Intelligence" at this workshop.
+1966: Early Intelligence: Researchers developed ELIZA (the first chatbot) and Shakey the Robot (the first mobile robot to reason about its surroundings), demonstrating early promise in natural language and perception.</P>
+      <h3 id="combination">Modern Convergence (Since 1980s)</h3>
+      <p>1980s-1990s: A focus on Machine Learning algorithms, allowing systems to improve performance without being explicitly programmed.</p>
+      <p>1997: Strategic Milestones: IBM's Deep Blue defeated reigning World Chess Champion Garry Kasparov, showcasing AI's computational power.</p>
+      <p>2010s: The Deep Learning Revolution: Advances in computing power and massive data sets fueled the rise of Deep Learning (advanced neural networks). This led to breakthroughs in image recognition (AlexNet, 2012) and complex strategic games (AlphaGo, 2016).</p>
+      <p>2020s: Generative AI: The development of large, powerful Transformer models and Large Language Models (LLMs) like ChatGPT drove the current wave of Generative AI, fundamentally changing how machines create content and interact.</p>
+    </section>
+
+    <section class="components-box">
+      <h2 id="components">Core Robot Components (Hardware & Intelligence)</h2> -->
+
+      <table border="1">
+    
+      <th>
+      <td>comonent</td>
+        <td>Analogy</td>
+        <td>Primary Function</td>
+        <td>Examples / Key Technologies</td>
+      </th>
+     <tr>
+      <td>1.</td>
+      <td>controller</td>
+      <td>The Brain</td>
+      <td>Executes the logic and makes decisions based on data</td>
+      <td>Microprocessors (CPUs/GPUs), Microcontrollers</td>
+    </tr>
+    <tr>
+      <td>2.</td>
+     <td>Programming</td>
+     <td>The Logic/Mind</td>
+     <td>Defines the system's behavior and intelligence.</td>
+     <td>AI/Machine Learning Algorithms, ROS, Python, C++</td>
+    </tr>
+    <tr>
+      <td>3.</td>
+      <td>Sensors</td>
+      <td>The Senses</td>
+      <td>Gathers information for perception of the environment.</td>
+      <td>Cameras (Vision), LIDAR, Encoders, GPS</td>
+    </tr>
+    <tr>
+      <td>4.</td>
+      <td>Actuators</td>
+      <td>The Muscles</td>
+      <td>Converts electrical/fluid energy into physical motion.</td>
+      <td>Electric Motors, Servo Drives, Hydraulics</td>
+    </tr>
+    <tr>
+      <td>5.</td>
+      <td>End Effector</td>
+     <td>The Hand/Tool</td>
+      <td>Performs the specific task by interacting with objects.</td>
+       <td>Grippers, Welding Torches, Suction Cups, Drills</td>
+    </tr>
+    <tr>
+      <td>6.</td>
+      <td>Power Supply</td>
+      <td>The Energy</td>
+      <td>Provides the necessary power to run all systems.</td>
+      <td>Batteries (Li-ion), Wired Mains Power</td>
+    </tr>
+      </table>
+      <img src="Robot Components img.png" alt="Diagram of Robot Components" class="component-diagram">
+    </section>
+
+    <section class="types-box">
+      <h2 id="types">Types of Robots</h2>
+      <ul>
+        <li><strong>Industrial Robots:</strong>Industrial Robots: These are the workhorses of manufacturing. Their primary characteristic is precision, speed, and repetition in highly structured environments like assembly lines. They typically don't resemble humans.</li>
+        <li>Examples: Robotic arms (e.g., KUKA, FANUC) used for spot welding or picking/placing parts.</li>
+        <li><strong>Humanoid Robots:</strong> Defined by their human-like appearance (two arms, two legs, head). The goal is to interact with human-centric environments, often requiring advanced balance and navigation.</li>
+        <li>Examples: Atlas, Sophia, ASIMO.</li>
+        <li><strong>Service Robots:</strong>A broad category defined by direct interaction with humans or their environments outside of a factory setting. They focus on practical, non-manufacturing tasks.</li>
+        <li>Examples: Vacuum cleaners (Roomba), surgical robots (Da Vinci), automated guided vehicles (AGVs) in hospitals, and hospitality robots.</li>
+        <li><strong>Military Robots:</strong>Designed for tasks too dangerous or demanding for human soldiers, emphasizing durability, endurance, and remote operation.</li>
+        <li>Examples: UAVs (drones) for surveillance, UGV (ground vehicles) for reconnaissance and bomb disposal (EOD).</li>
+        <li><strong>Swarm Robots:</strong>A system where multiple small, simple robots cooperate to achieve a complex goal. The key feature is decentralized control and collective intelligence, inspired by insect behavior.</li>
+        <li>Examples: Small drone fleets mapping an area, or tiny robots assembling a structure simultaneously.</li>
+      </ul>
+    </section>
+     <img src="types of robot.png" alt="types of ROBOTS" class="component-diagram">
+
+    <section  class="applications-box">
+      <h2 id="applications">Applications</h2>
+      <ul>
+        <li><strong>Healthcare:</strong>Role: Improving surgical outcomes, assisting patients, and managing hospital logistics.</li>
+        <li>Examples: Surgical robots (like the da Vinci system) perform minimally invasive procedures with incredible precision; companion robots assist the elderly; and mobile robots transport medicines and supplies.</li>
+        <li><strong>Space Exploration:</strong>Role: Performing dangerous, long-duration tasks in hostile environments without human intervention.</li>
+        <li>Examples: Planetary rovers (like Curiosity and Perseverance) explore distant planets; robotic arms on the International Space Station (ISS) perform maintenance and module assembly.</li>
+        <li><strong>Agriculture (Agri-Tech):</strong>Role: Automating repetitive, labor-intensive, and time-sensitive farm tasks to improve crop yield and resource management.</li>
+        <li>Examples: Automated tractors and harvesters; robots for precision planting and weeding; drone systems for crop monitoring and spraying.</li>
+        <li><strong>Defense/Military:</strong>Role: Reducing human risk in high-threat environments, surveillance, and logistics.</li>
+        <li>Examples: Unmanned Aerial Vehicles (UAVs) for reconnaissance; ground robots for explosive ordnance disposal (EOD) and perimeter patrols; and autonomous supply vehicles.</li>
+        <li><strong>Manufacturing:</strong>Role: The traditional and largest sector, focused on increasing production quality, throughput, and consistency.</li>
+        <li>Examples: High-speed assembly and pick-and-place robots; heavy-duty welding and painting arms; and quality control systems using computer vision.</li>
+      
+      </ul>
+    </section>
+
+    <section class="trends-box">
+      <h2 id="trends">Recent Trends and the Future of Robotics</h2>
+      <ul>
+        <li>The most significant developments are driven by technological convergence, pushing robots from simple tools to intelligent partners:</li>
+        <li><strong>AI-Powered Robots:</strong>The integration of AI and machine learning is the core trend. It enables robots to learn from experience, adapt to environmental changes in real-time, and execute tasks without needing explicit reprogramming for every variable.</li>
+        <li><strong>Collaborative Robots (Cobots):</strong>Designed with advanced safety sensors and intuitive programming, cobots are moving out of safety cages to work directly with human employees, specializing in tasks that require both strength and human supervision.</li>
+        <li><strong>Autonomous Mobile Robots (AMRs):</strong>These intelligent platforms navigate using sophisticated sensors and mapping software, autonomously finding the most efficient routes and safely avoiding dynamic obstacles (people, forklifts). They are quickly replacing fixed-path Automated Guided Vehicles (AGVs) in logistics.</li>
+        <li><strong>Soft Robotics:</strong>This cutting-edge field uses flexible, compliant materials (silicone, hydrogels) for bodies and actuators. This grants robots inherent safety for human interaction and the ability to deform and adapt to complex environments or handle delicate objects without damaging them.</li>
+      </ul>
+      <!DOCTYPE html>
+
+
+
+
+    </section>
+
+    <section class="future-box">
+      <h2 id="future" >Future of Robotics</h2>
+      <ul>
+        <h2 id="combination">🚀The Next Era of Robotics</h2>
+        <li><strong>Emotionally Intelligent Robots</strong>This trend is focused on developing robots with high Social-Emotional Intelligence (SEI), moving them from pure functionality to true partnership.</li>
+        <li>Role: These robots would be able to read and interpret human emotional cues (through voice tone, facial expressions, and posture) and respond appropriately, not just logically.</li>
+        <li><strong>Impact on Daily Life:</strong></li>
+        <li>Healthcare: Advanced companion robots for the elderly or patients with mental health needs, providing empathetic interaction.</li>
+           <li>Customer Service: Robots that can de-escalate difficult customer interactions or personalize service based on a person's mood.</li>
+              <li>Education: Intelligent tutors that adapt teaching styles based on the student's frustration or engagement levels.</li>
+        <li><strong>🛠️ Self-Repairing (Self-Healing) Robots</strong>This capability draws from materials science and swarm intelligence, allowing robots to maintain and repair their own components, leading to unprecedented durability and autonomy.</li>
+        <li>Technology: This relies on self-healing materials (polymers that automatically close small cracks) and modular, reconfigurable components that can be swapped out or fixed without human intervention.</li>
+        <li><strong>Impact on Industries:</strong></li>
+        <li>Space & Deep Sea Exploration: Robots could operate autonomously for years in remote, inaccessible, or harsh environments (like Mars or the deep ocean) where human maintenance is impossible.</li>
+        <li>Manufacturing: Factories could run continuously with minimal downtime, as machines proactively detect and fix minor mechanical failures.</li>
+        <li>Defense: Highly resilient military platforms that can recover from damage sustained in the field.</li>
+        <li><strong>⚛️ Quantum-Powered Robots</strong>While still largely theoretical, integrating quantum technology would revolutionize a robot's computational speed and processing capability.</li>
+        <li>Mechanism: Quantum computers could be used to process vast datasets and complex variables far faster than classical computers, enabling truly advanced, instant decision-making.</li>
+        <li><strong>Impact on Intelligence:</strong></li>
+        <li>AI Breakthroughs: Real-time processing of complex scenarios, enabling robots to handle chaos, unpredictability, and tasks with massive computational requirements (e.g., controlling a massive swarm of drones simultaneously).</li>
+        <li>Instant Optimization: A quantum-powered AMR in a warehouse could instantaneously calculate the absolute shortest path for all 100 robots to avoid collision and maximize throughput.</li>
+        <li>Simulation: Creating hyper-realistic digital twins and running complex environmental simulations in real-time.</li>
+      </ul>
+     <img src="future of robots.png" alt="Future of robotics" class="component-diagram">
+     </section>
+     
+ </main>
+  
+  <footer class="main-footer">
+      <div class="footer-content">
+          <p>&copy; 2025 TECHVERSE | Robotics. All rights reserved.</p>
+          <div class="footer-links">
+              <a href="#Contact">Contact Us</a>
+              <a href="#Overview">Back to Top</a>
+          </div>
+      </div>
+  </footer>
+</body>
+</html> 
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 TechVerse | Designed by Suraj Sase | Exploring Technology, Shaping Tomorrow</p>
+  </footer>
+
+  <script>
+    function showPage(pageName) {
+      // Hide all pages
+      const pages = document.querySelectorAll('.page-content');
+      pages.forEach(page => page.classList.remove('active'));
+      
+      // Show selected page
+      document.getElementById(pageName).classList.add('active');
+      
+      // Update active nav link
+      const navLinks = document.querySelectorAll('.nav-link');
+      navLinks.forEach(link => {
+        link.classList.remove('active');
+        if (link.dataset.page === pageName) {
+          link.classList.add('active');
+        }
+      });
+      
+      // Scroll to top
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Add click handlers to nav links
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.addEventListener('click', (e) => {
+        e.preventDefault();
+        showPage(link.dataset.page);
+      });
+    });
+  </script>
+
+</body>
+</html>
